@@ -1164,3 +1164,96 @@ An IP packet contains:
 - Header Checksum = Checks the IPv4 header.
 
 **Key Takeaway:** IP is responsible for logical addressing and routing packets between networks. It does not guarantee successful delivery; protocols such as TCP provide reliability.
+## 16. Internet Control Message Protocol (ICMP)
+
+### What Is ICMP?
+
+**ICMP (Internet Control Message Protocol)** works alongside IP to send network error messages and help test network connectivity.
+
+Think of ICMP as a messenger that tells your computer what is happening when network communication fails or needs to be tested.
+
+Examples of ICMP messages:
+- Destination Unreachable
+- Time Exceeded
+- Echo Request
+- Echo Reply
+
+**Remember:** IP helps deliver packets, while ICMP reports network errors and supports connectivity testing.
+
+### Ping
+
+**Ping** is a command used to test whether another device responds over a network.
+
+It works by sending an ICMP Echo Request and waiting for an ICMP Echo Reply.
+
+Example:
+
+```cmd
+ping 8.8.8.8
+```
+
+To send 4 requests on Windows:
+
+```cmd
+ping -n 4 8.8.8.8
+```
+
+**Important:** No ping response does not always mean a device is offline. A firewall may block ICMP traffic.
+
+### Traceroute (Tracert)
+
+**Traceroute** shows the route network packets take to reach a destination.
+
+On Windows, the command is:
+
+```cmd
+tracert google.com
+```
+
+It displays the network hops, usually routers, that packets pass through.
+
+Think of it like tracking a package and seeing the stops it makes before reaching its destination.
+
+### Ping vs. Tracert
+
+| Command | Purpose |
+|---|---|
+| `ping` | Tests whether a device responds. |
+| `tracert` | Shows the route packets take to a destination. |
+
+### Why ICMP Matters to SOC Analysts
+
+ICMP can help analysts investigate:
+- Suspicious ping activity.
+- Devices repeatedly testing network connectivity.
+- Ping sweeps used to discover active devices.
+- Network connectivity problems.
+- Unusual ICMP traffic.
+
+**Ping Sweep:** An activity where someone sends ping requests to multiple IP addresses to discover which devices respond.
+
+This can be used for legitimate network discovery or malicious reconnaissance.
+
+### ICMP Quick Reference
+
+| Question | Answer |
+|---|---|
+| What does ICMP stand for? | Internet Control Message Protocol |
+| What does ICMP do? | Reports network errors and supports connectivity testing |
+| What command tests connectivity? | `ping` |
+| What does a Ping Request do? | Asks a device to respond |
+| What does a Ping Reply do? | Responds to a Ping Request |
+| What Windows command shows the route to a destination? | `tracert` |
+| What is a hop? | A step through a network device, usually a router |
+| What is a Ping Sweep? | Sending ping requests to multiple IP addresses to discover devices |
+
+### My Learning Progress
+
+- [ ] Understand what ICMP does.
+- [ ] Understand Ping Requests and Replies.
+- [ ] Learn the Windows `ping` command.
+- [ ] Understand the `tracert` command.
+- [ ] Understand network hops.
+- [ ] Learn why ICMP traffic matters in security monitoring.
+
+**Key Takeaway:** ICMP helps devices report network problems and test connectivity. Ping checks whether a device responds, while tracert helps show the route packets take to reach a destination.
