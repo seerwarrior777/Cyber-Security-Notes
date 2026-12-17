@@ -1257,3 +1257,124 @@ This can be used for legitimate network discovery or malicious reconnaissance.
 - [ ] Learn why ICMP traffic matters in security monitoring.
 
 **Key Takeaway:** ICMP helps devices report network problems and test connectivity. Ping checks whether a device responds, while tracert helps show the route packets take to reach a destination.
+## 17. Network Routing
+
+### What Is Routing?
+
+**Routing** is the process of sending data packets from one network to another and deciding which path they should take.
+
+Think of routing like a GPS:
+
+- Packet = A delivery package.
+- Destination IP = Where the package needs to go.
+- Router = Helps choose the path.
+- Routing Table = A list of available routes.
+
+Routers use routing tables to decide where packets should go.
+
+### What Is a Routing Table?
+
+A **routing table** stores information about possible network paths.
+
+It helps a device or router decide where to send network traffic.
+
+On Windows, use this command to display the IPv4 routing table:
+
+```cmd
+route PRINT -4
+```
+
+Important routing table information:
+
+| Field | Simple Explanation |
+|---|---|
+| Network Destination | The network or IP address the route is meant to reach. |
+| Netmask | Identifies which part of the destination address represents the network. |
+| Gateway | The next device the packet should be sent to. |
+| Interface | The local network interface used to send the packet. |
+| Metric | A value used to help choose between routes. Lower metrics are generally preferred when comparing otherwise suitable routes. |
+
+### Three Types of Routing
+
+**1. Static Routing**
+
+A network administrator manually adds a route to the routing table.
+
+- Routes are manually configured.
+- They generally stay the same until an administrator changes or removes them.
+- Useful when a network path is predictable.
+
+**2. Dynamic Routing**
+
+Routers automatically learn and update routes using routing protocols.
+
+- Routes can change when network conditions change.
+- Routers share routing information.
+- Useful for larger or changing networks.
+
+**3. Default Routing**
+
+A default route is used when no more specific matching route is available.
+
+Think of it as the device's backup direction: if it does not have a more specific route, it sends the packet to the default gateway.
+
+### How IP Routing Works
+
+A simplified routing process:
+
+1. A device receives or prepares an IP packet.
+2. It checks the destination IP address.
+3. It determines which network the destination belongs to.
+4. It checks the routing table for a matching route.
+5. If the destination is on the local network, the device uses ARP to find the destination's MAC address.
+6. If the destination is on another network, the packet is sent to the next hop, usually a router.
+7. If no suitable route exists, the packet may be discarded and an ICMP error message may be returned.
+
+### What Is a Default Gateway?
+
+A **default gateway** is the router or next-hop device that a computer uses to reach networks when it does not have a more specific route.
+
+Example:
+
+Your computer is connected to a local network, but you want to visit a website on the internet.
+
+Your computer sends the traffic to its default gateway, which helps forward it toward the destination.
+
+### Common Routing Protocols
+
+Routing protocols allow routers to exchange information and learn network routes.
+
+| Protocol | Full Name |
+|---|---|
+| RIP | Routing Information Protocol |
+| OSPF | Open Shortest Path First |
+| IGRP | Interior Gateway Routing Protocol |
+| EIGRP | Enhanced Interior Gateway Routing Protocol |
+
+**Note:** IGRP is an older routing protocol. RIP, OSPF, and EIGRP are examples of routing protocols used in different network environments.
+
+### Routing Quick Reference
+
+| Question | Answer |
+|---|---|
+| What is routing? | Sending packets between networks and choosing their paths. |
+| What device performs routing? | Router |
+| What stores route information? | Routing Table |
+| What Windows command displays the IPv4 routing table? | `route PRINT -4` |
+| What is static routing? | Manually configured routes. |
+| What is dynamic routing? | Routes learned and updated using routing protocols. |
+| What is default routing? | A route used when no more specific route matches. |
+| What is a default gateway? | The next-hop device used to reach other networks. |
+| What does a routing protocol do? | Helps routers exchange routing information. |
+
+### Why Routing Matters to SOC Analysts
+
+Understanding routing helps SOC analysts investigate:
+
+- Where network traffic is coming from and going.
+- Which gateway or router traffic passes through.
+- Unexpected network paths.
+- Suspicious communication between different networks.
+- Connectivity problems that may affect security monitoring.
+
+**Key Takeaway:** Routing determines where network packets should go. Routers use routing tables to choose paths, while static, dynamic, and default routing provide different ways to manage those paths.
