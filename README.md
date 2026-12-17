@@ -1142,4 +1142,25 @@ Another commonly used Linux command is:
 ```bash
 ip neigh
 
+### Internet Protocol (IP) – Quick Summary
 
+**Internet Protocol (IP)** helps computers communicate across different networks by using logical IP addresses to route data packets.
+
+An IP packet contains:
+- **Header:** Information about the packet, including its source and destination IP addresses.
+- **Data:** The actual information being transmitted.
+
+**Important concepts:**
+- **IP Address:** Identifies a device's logical network address.
+- **TTL (Time to Live):** Limits how many network hops an IPv4 packet can travel before being discarded.
+- **Header Checksum:** Checks the IPv4 header for errors.
+- **IP Fragmentation:** Divides large IPv4 packets into smaller pieces when necessary.
+- **Protocol Field:** Identifies the next protocol, such as TCP, UDP, or ICMP.
+
+**Remember:**
+- Source IP = Sender.
+- Destination IP = Receiver.
+- TTL = Limits packet hops.
+- Header Checksum = Checks the IPv4 header.
+
+**Key Takeaway:** IP is responsible for logical addressing and routing packets between networks. It does not guarantee successful delivery; protocols such as TCP provide reliability.
